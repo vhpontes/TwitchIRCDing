@@ -1,36 +1,45 @@
 # TwitchIRCDing
 
-A lightweight and efficient Python project for interacting with Twitch chat via IRC.
+A small Java desktop app that plays a sound every time a new message arrives in a Twitch channel's chat. It connects to Twitch chat over IRC and runs from the system tray, so a streamer can hear new messages without keeping the chat window open.
 
-## About the Project
-TwitchIRCDing provides a simple, no-frills solution for developers who need to send messages to a Twitch channel's chat. By leveraging the IRC interface, it bypasses the need for more complex APIs, offering a fast and straightforward way to integrate basic chat functionality into your applications. It's the ideal choice for creating simple bots or tools where the main goal is to send messages with minimal overhead.
+## Features
 
-## Key Features
-* **Direct IRC Communication:** Connects and sends messages directly to Twitch's IRC server.
-* **Lightweight and Fast:** Focuses on essential functionality, ensuring a small footprint and high performance.
-* **Easy to Use:** Designed with simplicity in mind, making it easy for developers to get started quickly.
-* **No Complex Dependencies:** Requires only standard Python libraries and a single external library, `python-dotenv`.
+- Connects to Twitch chat over IRC with [PircBotX](https://github.com/pircbotx/pircbotx).
+- Plays a notification sound for each new chat message (messages from Nightbot are ignored).
+- Lets you pick the sound from the `.wav` files in the `sounds/` folder, with a test button.
+- Can be switched on and off with the **Enable Ding on Message** checkbox.
+- Minimizes to the system tray (right-click the tray icon for **Open** and **Exit**).
+- Prints each message, with date and time, to the console.
 
-## Getting Started
+## Requirements
 
-### Prerequisites
-* Python 3.6+
-* `python-dotenv` library
+- Java (JDK 8 or later)
+- Apache Ant, or NetBeans, to build. The libraries are in `lib/`.
 
-### Installation
+## Configuration
+
+Create a `twitch.properties` file in the project folder. It is listed in `.gitignore`, so your token stays out of the repository.
+
+```properties
+twitch.server.url=irc.chat.twitch.tv
+twitch.server.port=6667
+twitch.caphandler=twitch.tv/membership
+twitch.name=your_twitch_username
+twitch.oauth=your_oauth_token
+twitch.channel=channel_to_watch
+```
+
+Write `twitch.oauth` without the `oauth:` prefix: the app adds it. Write `twitch.channel` without the `#`.
+
+## Build and run
+
 ```sh
-pip install python-dotenv
+ant jar
+java -jar dist/TwitchIRCDing.jar
 ```
 
-### Usage
-* 1. Clone the repository:
-```bash
-git clone [https://github.com/vhpontes/TwitchIRCDing.git](https://github.com/vhpontes/TwitchIRCDing.git)
-cd TwitchIRCDing
-```
+Run it from the project folder, because the app reads `twitch.properties`, the `sounds/` folder and `trayicon.png` from the current directory.
 
-* 2. Set up your `.env` file with your Twitch credentials.
-* 3. Run the main script to start sending messages to a channel.
- 
-### License
-This project is licensed under the MIT License - see the [LICENSE](/LICENSE) file for details.
+## License
+
+MIT. See [LICENSE](LICENSE).
